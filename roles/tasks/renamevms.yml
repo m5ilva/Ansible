@@ -1,0 +1,13 @@
+---
+- name: Part 1
+  block:
+    - name: Rename VMs
+      ansible.builtin.shell: qm set {{vmid}} --name {{index}}-{{suffix1}}
+
+    - name: Status
+      ansible.builtin.debug:
+        msg: "VM with ID {{vmid}} renamed!"
+
+    - name: Increase VM id
+      ansible.builtin.set_fact:
+        vmid: "{{ vmid | int + 1 }}"

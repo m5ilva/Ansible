@@ -1,0 +1,179 @@
+---
+- name: Part 1 - Create VM from Proxmox Template
+  block:
+
+    - name: Clone proxmox template
+      community.general.proxmox_kvm:
+        node: "{{ node_name }}"
+        api_user: "{{ usr_api }}"
+        api_password: "{{ passwd_api }}"
+        api_host: "192.168.200.198"
+        api_port: "{{ pt_api }}"
+        full: "{{ clone_type }}"
+        newid: "{{vmid}}"
+        clone: "{{clone_name}}"
+        cores: "{{ number_cores }}"
+        sockets: "{{ number_sockets }}"
+        memory: "{{ mem }}"
+        name: "maquina-teste-ansible-{{vmid}}"
+        net:
+          net0: 'virtio,bridge=vmbr0'
+
+    - name: Pause for 10 seconds
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Start VM
+      community.general.proxmox_kvm:
+        node: "{{ node_name }}"
+        api_user: "{{ usr_api }}"
+        api_password: "{{ passwd_api }}"
+        api_host: "192.168.200.198"
+        api_port: "{{ pt_api }}"
+        name: "maquina-teste-ansible-{{vmid}}"
+        state: started
+
+    - name: Status
+      ansible.builtin.debug:
+        msg: "VM with the ID {{ vmid }} created"
+
+    - name: Increase VM id
+      ansible.builtin.set_fact:
+        vmid: "{{ vmid | int + 1 }}"
+
+    - name: Pause for 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+- name: Part 2 - Create netplan configuration file
+  delegate_to: 192.168.200.176
+  block:
+
+    - name: Alter IP in config file
+      ansible.builtin.lineinfile:
+        path: /home/user1/ansible/90_gns3vm_static_netcfg.yaml
+        search_string: '      addresses: [1'
+        insertbefore: '      gateway4: 192.168.200.240'
+        line: '      addresses: [{{index}}/24]'
+        create: yes
+
+    - name: Pause for 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+- name: Part 2.1 -
+
+
+- name: Part 3 - Transfer netplan configuration file
+  delegate_to: 192.168.200.70
+  become: true
+  block:
+
+    - name: Pause for 10 seconds
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Delete IP config file
+      ansible.builtin.file:
+        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        state: absent
+
+    - name: Transfer new IP config file
+      ansible.builtin.copy:
+        src: /home/user1/ansible/90_gns3vm_static_netcfg.yaml
+        dest: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        owner: "{{ usr_perm }}"
+        group: "{{ usr_group }}"
+        mode: '0644'
+
+    - name: Apply netplan changes
+      command: netplan apply
+
+
+#- name: Grupo 1
+#  delegate_to: 192.168.200.176
+#  become: true
+#  become_user: user1
+#  vars:
+#    teller: 0
+#  block:
+#    - name: wait 10 sec
+#      ansible.builtin.pause:
+#        seconds: 10
+
+#    - name: Remove IP in config file
+#      ansible.builtin.lineinfile:
+#        path: /etc/ansible/90_gns3vm_static_netcfg.yaml
+#        search_string: '      addressess:'
+#        state: "absent"
+
+#    - name: Print Index
+#      ansible.builtin.debug:
+#        msg: "Index {{index1}}"
+
+#    - name: Print name in list
+#      ansible.builtin.debug:
+#        msg: "vars[lista[{{teller}}]]"
+
+#    - name: Increase teller
+#      ansible.builtin.set_fact:
+#        teller: "{{ teller | int + 1 }}"    
+
+#    - name: Alter IP in config file
+#      become: true
+#      ansible.builtin.lineinfile:
+#        path: /etc/ansible/90_gns3vm_static_netcfg.yaml
+#        search_string: '      addresses: ['
+#        insertbefore: '      gateway4: 192.168.200.240'
+#        line: '      addresses: [192.168.200.{{teller}}/24]'
+#        line: '      addresses: [{{index}}/24]'
+
+#    - name: Increase teller
+#      ansible.builtin.set_fact:
+#        teller: "{{ teller | int + 1 }}"
+
+#    - name: Print teller
+#      ansible.builtin.debug:
+#        msg: " Teller: {{teller}} "
+
+#    - name: Ver ficheiro main.tf do OpenTofu
+#      ansible.builtin.command: cat etc/ansible/90_gns3vm_static_netcfg.yml
+#      register: resultado
+
+#    - name: Run a command using shell
+#      ansible.builtin.shell:
+#        cmd: cat /etc/ansible/90_gns3vm_static_netcfg.yml
+#      register: resultado
+
+#    - name: Ver resultado
+#      ansible.builtin.debug:
+#        var: resultado.stdout
+
+#    - name: wait 10 seconds
+#      ansible.builtin.pause:
+#       seconds: 10
+
+
+#    - name: Tarefa 1 apresentar index
+#      ansible.builtin.debug:
+#        msg: "Index atual: {{ counter }}"
+
+#    - name: Tarefa 2 teste 1
+#      ansible.builtin.debug:
+#        msg: "Tarefa teste {{ counter}}"
+
+#    - name: Tarefa 3 teste 2
+#      ansible.builtin.debug:
+#        msg: "Tarefa teste 2 - {{counter}}"
+
+#    - name: Tarefa 4 teste 3
+#      ansible.builtin.debug:
+#        msg: "Tarefa teste 4 - loop {{counter}} concluido"
+
+#    - name: Increase counter
+#      ansible.builtin.set_fact:
+#        counter: "{{ counter | int + 1 }}"
+
+#    - name: Show counter
+#      ansible.builtin.debug:
+#        msg: " Counter: {{ counter }}"

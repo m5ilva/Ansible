@@ -1,0 +1,18 @@
+---
+- name: Update VM
+  ansible.builtin.shell: sudo apt update && sudo apt upgrade -y
+
+- name: Install Snapd
+  ansible.builtin.shell: sudo apt install snapd -y
+
+- name: Install Microk8s
+  ansible.builtin.shell: sudo snap install microk8s --classic --channel=1.32
+
+- name: Add user to Microk8s user group
+  ansible.builtin.shell: sudo usermod -a -G microk8s {{ansible_user}}
+
+- name: Create folder
+  ansible.builtin.shell: sudo mkdir -p ~/.kube
+
+- name: Change priviledges
+  ansible.builtin.shell: sudo chmod 0700 ~/.kube

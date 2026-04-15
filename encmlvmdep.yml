@@ -1,0 +1,15 @@
+---
+- name: Create VM from Proxmox Template
+  hosts: Hproxmox
+  vars_files:
+    - roles/group_vars/vars.yml
+    - roles/group_vars/vault.yml
+
+  tasks:
+    - name: Main task
+      include_tasks: roles/tasks/createvms2.yml
+#      loop: "{{ groups['GNS3VMs'] }}"
+#      loop: "{{ groupcs['VMADD'] }}"
+      loop: "{{ groups[hsgroup]  }}"
+      loop_control:
+        loop_var: index

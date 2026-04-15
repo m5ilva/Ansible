@@ -1,0 +1,14 @@
+---
+- name: Alter GNS3 Web UI password
+  hosts: local
+  vars_files:
+    - roles/group_vars/vars.yml
+    - roles/group_vars/vault.yml
+
+  tasks:
+    - name: Define Web UI password
+      include_tasks: roles/tasks/uaccessvms.yml
+#      loop: "{{ lis_pass }}"
+      loop: "{{ tes_pass }}"
+      loop_control:
+        loop_var: index

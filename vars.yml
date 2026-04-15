@@ -1,0 +1,21 @@
+---
+vars:
+  vid:
+    - 102
+    - 103
+
+  nome:
+    - "vm1-Ansible"
+    - "vm2-Ansible"
+
+
+  ip_address:
+    - "192.168.200.15"
+    - "192.168.200.16"
+
+#nome:
+#  - vm1-Ansible
+#  - vm2-Ansible
+
+#nome2:
+#  - vm3-Ansible

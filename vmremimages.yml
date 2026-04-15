@@ -1,0 +1,12 @@
+---
+- name: Remove images to GNS3 VMs
+  hosts: local
+  vars_files:
+    - roles/group_vars/vars.yml
+
+  tasks:
+    - name: Main task
+      include_tasks: roles/tasks/remimagesvms.yml
+      loop: "{{ groups[hsgroup] }}"
+      loop_control:
+        loop_var: index

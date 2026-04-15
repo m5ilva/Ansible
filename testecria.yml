@@ -1,0 +1,82 @@
+---
+- name: Install Zabbix on MicroK8s
+  hosts: local
+  become: yes
+  roles:
+    - install_microk8s
+#    - install_
+
+
+#  vars:
+#    zabbix_namespace: zabbix
+#    helm_version: v3.14.0
+
+#  tasks:
+#    - name: Ensure snapd is installed
+#      apt:
+#        name: snapd
+#        state: present
+#        update_cache: yes
+
+#    - name: Install Microk8s
+#      community.general.snap:
+#        name: microk8s
+#        state: present
+#        channel: 1.32
+#        classic: true
+
+#    - name: Add current user to microk8s group
+#      user:
+#        name: "{{ ansible_user }}"
+#        groups: microk8s
+#        append: yes
+
+#    - name: Enable required MicroK8s add-ons
+#      shell: |
+#        microk8s enable dns storage ingress
+#      args:
+#        creates: /var/snap/microk8s/common/var/lib/kubelet
+#    - name: Install Helm
+#      shell: |
+#        curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+#      args:
+#        creates: /usr/local/bin/helm
+
+#    - name: Ensure Zabbix namespace exists
+#      command: microk8s kubectl create namespace {{ zabbix_namespace }}
+#      register: ns_result
+#      failed_when: false
+#      changed_when: "'created' in ns_result.stdout"
+
+#    - name: Add Zabbix Helm repo
+#      command: helm repo add zabbix https://zabbix.github.io/helm-charts
+
+#    - name: Update Helm repos
+#      command: helm repo update
+
+#    - name: Install Zabbix via Helm
+#      command: >
+#        helm install zabbix zabbix/zabbix
+#        --namespace {{ zabbix_namespace }}
+#        --create-namespace
+#        --set zabbixServer.image.tag=alpine-6.0-latest
+#        --set zabbixWeb.image.tag=alpine-6.0-latest
+#        --set zabbixWebService.image.tag=alpine-6.0-latest#
+
+
+
+#- name: Create VM from Proxmox Template
+#  hosts: Hproxmox
+#  serial: 1
+#  become: true
+#  vars:
+#    counter: 5
+
+#  tasks:
+#    - name: Loop primário
+#      include_tasks: roles/tasks/createvms.yml
+#      loop: "{{ range(1, 5) | list}}"
+#      loop: "{{ groups['maqTest'] }}"
+#      loop_control:
+#        loop_var: index
+

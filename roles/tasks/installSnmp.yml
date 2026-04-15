@@ -1,0 +1,33 @@
+---
+- name: Update VM
+  ansible.builtin.shell: sudo apt update
+
+- name: Install SNMP
+  ansible.builtin.shell: sudo apt install snmpd
+
+- name: Backup old SNMP config
+  ansible.builtin.shell: sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.bak
+
+- name: Alter SNMP config file
+  ansible.builtin.lineinfile:
+    path: /etc/snmp/snmpd.conf
+    search_string: 'agentaddress  127.0.0.1,[::1]'
+    line: 'agentaddress udp:192.168.200.176:161'
+    create: yes
+
+- name: Alter SNMP config file pt.2
+  ansible.builtin.lineinfile:
+    path: /etc/snmp/snmpd.conf
+    search_string: 'rocommunity6 public default -V systemonly'
+    line: 'rocommunity {{comm}} {{ipAddress}} -V mib2'
+    create: yes
+
+- name: Alter SNMP config file pt.3
+  ansible.builtin.lineinfile:
+    path: /etc/snmp/snmpd.conf
+    search_string: 'rocommunity  public default -V systemonly'
+    state: absent
+    create: yes
+
+- name: Restart SNMP
+  ansible.builtin.shell: sudo systemctl restart snmpd

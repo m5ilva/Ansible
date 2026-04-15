@@ -1,0 +1,24 @@
+---
+- name: Part 1
+  block:
+    - name: Stop VM
+      ansible.builtin.shell: qm stop {{vmid}}
+
+    - name: Pause 5 seconds
+      ansible.builtin.pause:
+        seconds: 5
+
+    - name: Destroy VM
+      ansible.builtin.shell: qm destroy {{vmid}}
+
+    - name: Status
+      ansible.builtin.debug:
+        msg: "VM with the ID {{vmid}} destroyed!"
+
+    - name: Increase VM id
+      ansible.builtin.set_fact:
+        vmid: "{{ vmid | int + 1 }}"
+
+    - name: Pause 5 seconds
+      ansible.builtin.pause:
+        seconds: 5

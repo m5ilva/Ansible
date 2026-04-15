@@ -1,0 +1,94 @@
+---
+- name: Create VM from Proxmox Template
+  block:
+    - name: Clone proxmox template
+      community.general.proxmox_kvm:
+        node: pve1
+        api_user: "root@pam"
+        api_password: "pr0xmox#"
+        api_host: "192.168.200.198"
+        api_port: 8006
+        full: false
+        clone: "GNS3-PBL-2425"
+        cores: 4
+        sockets: 1
+        memory: 12288
+        name: "maquina-teste-ansible-{{counter}}"
+
+    - name: wait 30 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+    - name: Start VM
+      community.general.proxmox_kvm:
+        node: proxmox
+        api_user: "root@pam"
+        api_password: "pr0xmox#"
+        api_host: "192.168.200.198"
+        api_port: 8006
+        name: "maquina-teste-ansible-{{counter}}"
+        state: started
+
+    - name: wait 20 seconds
+      ansible.builtin.pause:
+        seconds: 25
+
+    - name: Increase counter
+      ansible.builtin.set_fact:
+        counter: "{{ counter | int + 1 }}"
+
+    - name: Show counter
+      ansible.builtin.debug:
+        msg: " Number of VMs created: {{ counter }}"
+
+    - name: wait 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+- name: Part 2
+  delegate_to: 192.168.200.176
+  become: true
+  block:
+    - name: wait 10 sec
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Alter IP in config file
+      ansible.builtin.lineinfile:
+        path: /etc/ansible/90_gns3vm_static_netcfg.yaml
+        search_string: '      addresses: [1'
+        insertbefore: '      gateway4: 192.168.200.240'
+        line: '      addresses: [{{index}}/24]'
+        create: yes
+
+    - name: Wait 20 sec
+      ansible.builtin.pause:
+        seconds: 20
+
+- name: Part 3
+  delegate_to: 192.168.200.70
+  become: true
+  block:
+
+    - name: Delete IP congif file
+      ansible.builtin.file:
+        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        state: absent
+
+    - name: Transfer new config file
+      ansible.builtin.copy:
+        src: /etc/ansible/90_gns3vm_static_netcfg.yaml
+        dest: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Apply netplan changes
+      command: netplan apply
+
+    - name: Reboot the machine
+      become: true
+      ansible.builtin.reboot:
+        reboot_timeout: 20
+      ignore_unreachable: true
+      ignore_errors: true

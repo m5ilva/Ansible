@@ -1,0 +1,92 @@
+# This is the default ansible 'hosts' file.
+#
+# It should live in /etc/ansible/hosts
+#
+#   - Comments begin with the '#' character
+#   - Blank lines are ignored
+#   - Groups of hosts are delimited by [header] elements
+#   - You can enter hostnames or ip addresses
+#   - A hostname/ip can be a member of multiple groups
+
+# Ex 1: Ungrouped hosts, specify before any group headers:
+
+## green.example.com
+## blue.example.com
+## 192.168.100.1
+## 192.168.100.10
+
+# Ex 2: A collection of hosts belonging to the 'webservers' group:
+
+## [webservers]
+## alpha.example.org
+## beta.example.org
+## 192.168.1.100
+## 192.168.1.110
+
+# If you have multiple hosts following a pattern, you can specify
+# them like this:
+
+## www[001:006].example.com
+
+# You can also use ranges for multiple hosts: 
+
+## db-[99:101]-node.example.com
+
+# Ex 3: A collection of database servers in the 'dbservers' group:
+
+## [dbservers]
+##
+## db01.intranet.mydomain.net
+## db02.intranet.mydomain.net
+## 10.25.1.56
+## 10.25.1.57
+
+
+# Ex4: Multiple hosts arranged into groups such as 'Debian' and 'openSUSE':
+
+## [Debian]
+## alpha.example.org
+## beta.example.org
+
+## [openSUSE]
+## green.example.com
+## blue.example.com
+
+[local]
+#192.168.200.176 ansible_user=lcl_usr ansible_password=lcl_pss
+192.168.200.176 ansible_user=user1 ansible_password=ad1m1n
+
+#192.168.200.176 ansible_user= lcl_usr ansible_password=lcl_pss
+
+[VM-DUP]
+192.168.200.70 ansible_user=gns3 ansible_password=gns3 
+#192.168.200.70 ansible_user= usr_ans_vm ansible_password=pss_ans_vm
+#ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+[Hproxmox]
+192.168.200.198 ansible_user=root ansible_ssh_private_key_file=~/.ssh/ansible
+
+[proxmox]
+#192.168.200.198 ansible_user=root@pam ansible_host:192.168.200.198 ansible_password:"e1370fe9-c819-4d80-97ec-c93c9ad887f0"
+#192.168.200.198 ansible_user=root ansible_ssh_private_key_file=~/.ssh/id_rsa
+#192.168.200.198 ansible_user=usr_perm ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+
+[GNS3VMs]
+192.168.200.15 ansible_user=gns3 ansible_password=gns3
+192.168.200.16 ansible_user=gns3 ansible_password=gns3
+192.168.200.17 ansible_user=gns3 ansible_password=gns3
+192.168.200.18 ansible_user=gns3 ansible_password=gns3
+192.168.200.19 ansible_user=gns3 ansible_password=gns3
+
+[VMADD]
+192.168.200.40 ansible_user=gns3 ansible_password=gns3
+192.168.200.41 ansible_user=gns3 ansible_password=gns3
+192.168.200.42 ansible_user=gns3 ansible_password=gns3
+192.168.200.43 ansible_user=gns3 ansible_password=gns3
+192.168.200.44 ansible_user=gns3 ansible_password=gns3
+
+
+[VMAN]
+192.168.200.40 ansible_user=gns3 ansible_password=gns3
+192.168.200.41 ansible_user=gns3 ansible_password=gns3

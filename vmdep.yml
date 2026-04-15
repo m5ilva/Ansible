@@ -1,0 +1,124 @@
+
+---
+- name: Create VM from Proxmox Template
+  hosts: Hproxmox
+  tasks:
+     #- name: Include Variables
+      #  ansible.builtin.include_vars: vars.yml
+
+    - name: Clone proxmox template
+      community.general.proxmox_kvm:
+        node: pve1
+        api_user: "root@pam"
+        #api_password: "{{ proxmox_pass }}"
+        api_password: "pr0xmox#"
+        api_host: "192.168.200.198"
+#        api_token_id: "root@pam!root-token"
+#        api_token_secret: "e1370fe9-c819-4d80-97ec-c93c9ad887f0"
+        api_port: 8006
+        #storage: "local-lvm"
+        full: false
+        #pool: "< Input Pool Name if used >"
+        clone: "GNS3-PBL-2425"
+        cores: 4
+        sockets: 1
+        memory: 12288
+#        serial: '{"serial0": "socket"}'
+#          serial0: socket
+        #name: "{{ vm_name }}"
+        name: "maquina-teste-ansible"
+
+    - name: wait 30 seconds
+      ansible.builtin.pause:
+        seconds: 30
+
+    - name: Start VM
+      community.general.proxmox_kvm:
+        node: proxmox
+        api_user: "root@pam"
+        #api_password: "{{ proxmox_pass }}"
+        api_password: "pr0xmox#"
+        #api_token_id: "root@pam!root-token"
+        #api_token_secret: "e1370fe9-c819-4d80-97ec-c93c9ad887f0"
+        api_host: "192.168.200.198"
+        api_port: 8006
+        #pool: "< Input Pool Name if used >"
+        #name: "{{ vm_name }}"
+        name: "maquina-teste-ansible"
+        state: started
+
+    - name: wait 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+#    - name: Access and change IP VM
+#      command: qm terminal 101
+
+#    - name: Change IP VM
+#      ansible.builtin.lineinfile:
+#        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+#        regexp: 'addresses:'
+#        line: '      addresses: [192.168.200.10/24]'
+#    - name: Apply changes
+#      command: netplan apply
+#    - name: Update Gateway4
+#      ansible.builtin.lineinfile:
+#        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+#        regexp: 'gateway4:'
+#        line: '      gateway4:  192.168.200.240'
+#    - name: Apply configs
+#      command: netplan apply
+
+
+#- name: Set VM IP and Hostname
+#  hosts: VM-DUP
+#  tasks:
+#    - name: Update IP
+#      ansible.builtin.lineinfile:
+##        path: /etc/netplan/00-installer-config.yaml
+#        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+#        regexp: 'addresses:'
+#        line: '      addresses: [192.168.200.10/24]'
+#    - name: Apply changes
+#      command: netplan apply
+#    - name: Update Gateway
+#      ansible.builtin.lineinfile:
+#        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+#        regexp: 'gateway4:'
+#        line: '      gateway4:  192.168.200.240'
+#    - name: Apply configs
+#      command: netplan apply
+
+
+- name: Configure IP in the VMs
+  hosts: VM-DUP
+  become: true
+  tasks:
+
+#    - name: Access SSH
+#      command: yes
+
+    - name: Delete IP congif file
+      ansible.builtin.file:
+        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        state: absent
+
+#- name: Copy file to Proxmox VM
+#  hosts: VM-DUP
+#  become: true
+#  tasks:
+    - name: Transfer new config file
+      ansible.builtin.copy:
+        src: /etc/ansible/90_gns3vm_static_netcfg.yaml
+        dest: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        owner: root
+        group: root
+        mode: '0644'
+
+#- name: Reboot the VM
+#  hosts: VM-DUP
+#  become: yes
+#  tasks:
+    - name: Reboot the machine
+      ansible.builtin.reboot:
+        reboot_timeout: 120

@@ -1,0 +1,40 @@
+---
+#- name: Prune project file
+#  block:
+#    - name: Remove equipment IOU
+#      ansible.builtin.file:
+##        path: /opt/gns3/projects/52529432-a976-4943-8f62-e5c2b8b4f49e/project-files/iou/6c45c8f7-8c71-4b4b-864e-759816f4eb57/i86bi_LinuxL2-AdvEnterpriseK9-M_152_May_2018.bin
+#        path: /opt/gns3/projects/{{project_name}}/project-files/iou/{{iou_id1}}/{{iou_name1}}
+#        state: absent
+    
+#    - name: Remove equipment IOU 2
+#      ansible.builtin.file:
+#        path: /opt/gns3/projects/52529432-a976-4943-8f62-e5c2b8b4f49e/project-files/iou/93585171-bd29-4011-a0fc-55c1a99b63e0/i86bi_LinuxL3-AdvEnterpriseK9-M2_157_3_May_2018.bin
+#        path: /opt/gns3/projects/{{project_name}}/project-files/iou/{{iou_id2}}/{{iou_name2}}
+#        state: absent
+
+- name: Populate Controller with VMs SSH key
+  ansible.builtin.known_hosts:
+    name: "{{index}}"
+    key: "{{ lookup('pipe', 'ssh-keyscan -H {{index}}') }}"
+
+- name:
+  delegate_to: "{{index}}"
+  become: true
+  block:
+
+    - name: Transfer image to VMs
+      ansible.builtin.copy:
+#        src: /home/user1/ansible/projects/52529432-a976-4943-8f62-e5c2b8b4f49e
+        src: /home/user1/ansible/images/IOU/{{iou_name}}
+        dest: /opt/gns3/images/IOU/
+        owner: "{{ usr_ans_vm }}"
+        group: "{{ usr_ans_vm }}"
+        mode: '0755'
+
+    - name: Reboot the machine
+      become: true
+      ansible.builtin.reboot:
+        reboot_timeout: 10
+      ignore_unreachable: true
+      ignore_errors: true

@@ -1,0 +1,10 @@
+uBridge version 0.9.19 running with libpcap version 1.9.1 (with TPACKET_V3)
+Hypervisor TCP control server started (IP 0.0.0.0 port 45437).
+UDP tunnel connecting from local port 20001 to IPv4 address 127.0.0.1 on port 20000
+UDP tunnel connecting from local port 20002 to IPv4 address 127.0.0.1 on port 20003
+UDP tunnel connecting from local port 20007 to IPv4 address 127.0.0.1 on port 20006
+IOL bridge listener thread for IOL-BRIDGE-513 with ID 513 has started
+Listener thread for IOL instance 1 on port 0/1 has started
+Listener thread for IOL instance 1 on port 0/2 has started
+Listener thread for IOL instance 1 on port 0/3 has started
+recv: Connection refused

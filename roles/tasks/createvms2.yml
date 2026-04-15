@@ -1,0 +1,94 @@
+---
+- name: Part 1 - Create VM from Proxmox Template
+  block:
+
+    - name: Clone proxmox template
+      community.general.proxmox_kvm:
+        node: "{{ node_name }}"
+        api_user: "{{ usr_api }}"
+        api_password: "{{ passwd_api }}"
+        api_host: "192.168.200.198"
+        api_port: "{{ pt_api }}"
+        full: "{{ clone_type }}"
+        newid: "{{ vmid }}"
+        clone: "{{clone_name}}"
+        cores: "{{ number_cores }}"
+        sockets: "{{ number_sockets }}"
+        memory: "{{ mem }}"
+        name: "maquina-teste-ansible-{{vmid}}"
+        net:
+          net0: 'virtio,bridge=vmbr0'
+
+    - name: Pause for 10 seconds
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Start VM
+      community.general.proxmox_kvm:
+        node: "{{ node_name }}"
+        api_user: "{{ usr_api }}"
+        api_password: "{{ passwd_api }}"
+        api_host: "192.168.200.198"
+        api_port: "{{ pt_api }}"
+        name: "maquina-teste-ansible-{{vmid}}"
+        state: started
+
+    - name: Status
+      ansible.builtin.debug:
+        msg: "VM with the ID {{ vmid }} created"
+
+    - name: Increase VM id
+      ansible.builtin.set_fact:
+        vmid: "{{ vmid | int + 1 }}"
+
+    - name: Pause for 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+- name: Part 2 - Create netplan configuration file
+  delegate_to: 192.168.200.176
+#  become: true
+  block:
+
+    - name: Alter IP in config file
+      ansible.builtin.lineinfile:
+        path: /home/user1/ansible/90_gns3vm_static_netcfg.yaml
+        search_string: '      addresses: [1'
+        insertbefore: '      gateway4: 192.168.200.240'
+        line: '      addresses: [{{index}}/24]'
+        create: yes
+
+    - name: Pause for 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+- name: Part 3 - Transfer netplan configuration file
+  delegate_to: 192.168.200.70
+  become: true
+  block:
+
+    - name: Pause for 10 seconds
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Delete IP config file
+      ansible.builtin.file:
+        path: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        state: absent
+
+    - name: Transfer new IP config file
+      ansible.builtin.copy:
+#        src: /etc/ansible/90_gns3vm_static_netcfg.yaml
+        src: /home/user1/ansible/90_gns3vm_static_netcfg.yaml
+        dest: /etc/netplan/90_gns3vm_static_netcfg.yaml
+        owner: "{{ usr_perm }}"
+        group: "{{ usr_group }}"
+        mode: '0644'
+
+    - name: Apply netplan changes
+      command: netplan apply
+
+    - name: Reboot the VM
+      ansible.builtin.shell: sudo reboot
+      ignore_unreachable: true
+      ignore_errors: true

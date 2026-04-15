@@ -1,0 +1,19 @@
+
+
+usr_api:
+passwd_api:
+hst_api:
+pt_api:
+usr_perm:
+usr_group:
+usr_ans_vm:
+pss_ans_vm:
+lcl_usr:
+lcl_pss:
+counter: 102
+node_name: pve1
+clone_type: false
+clone_name: GNS3-PBL-2425
+number_cores: 4
+number_sockets: 1
+mem: 12288

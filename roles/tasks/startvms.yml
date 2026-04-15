@@ -1,0 +1,17 @@
+---
+- name: Part 1
+  block:
+    - name: Start VMs
+      ansible.builtin.shell: qm start {{vmid}}
+
+    - name: Status
+      ansible.builtin.debug:
+        msg: "VM with ID {{vmid}} started!"
+
+    - name: Increase VM id
+      ansible.builtin.set_fact:
+        vmid: "{{ vmid | int + 1 }}"
+
+    - name: Pause 15 seconds
+      ansible.builtin.pause:
+        seconds: 15

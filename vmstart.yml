@@ -1,0 +1,12 @@
+---
+- name: Start VM in Proxmox
+  hosts: Hproxmox
+  vars_files:
+    - roles/group_vars/vars.yml
+
+  tasks:
+    - name: Start VMs
+      ansible.builtin.include_tasks: roles/tasks/startvms.yml
+#      loop: "{{ range(0, range_num) | list }}"
+#      loop: "{{ groups[hsgroup] | length }}"
+      loop: "{{ groups[hsgroup] }}"

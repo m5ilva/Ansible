@@ -1,0 +1,80 @@
+---
+- name: Install Zabbix on MicroK8s
+  hosts: local
+  become: yes
+
+  vars:
+    zabbix_namespace: zabbix
+    helm_version: v3.14.0
+
+  tasks:
+#    - name: Install MicroK8s
+#      community.general.snap:
+#        name: microk8s
+#        state: present
+#        channel: 1.32
+#        classic: yes
+
+#    - name: Add current user to microk8s group
+#      user:
+#        name: "{{ ansible_user }}"
+#        groups: microk8s
+#        append: yes
+
+    - name: Enable required MicroK8s add-ons
+      ansible.builtin.shell: |
+        microk8s enable dns storage ingress
+      args:
+        creates: /var/snap/microk8s/common/var/lib/kubelet
+
+    - name: Install Helm
+      ansible.builtin.shell: |
+        curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+      args:
+        creates: /usr/local/bin/helm
+
+    - name: Ensure Zabbix namespace exists
+      command: microk8s kubectl create namespace {{ zabbix_namespace }}
+      register: ns_result
+      failed_when: false
+      changed_when: "'created' in ns_result.stdout"
+
+#    - name: Install community kubernetes
+#      ansible.builtin.shell: ansible-galaxy collection install community.kubernetes
+
+#    - name: Add Zabbix Helm repo
+#      community.kubernetes.helm_repository:
+#        name: zabbix
+#        repo_url: https://zabbix.github.io/zabbix-helm
+
+    - name: Add Zabbix Helm repo
+      ansible.builtin.command: helm repo add zabbix-community https://zabbix-community.github.io/helm-zabbix
+
+    - name: Update Helm repos
+      ansible.builtin.command: helm repo update
+
+    - name: Get Helm versions
+      ansible.builtin.command: helm search repo zabbix-community/zabbix -l
+
+    - name: Get version
+      ansible.builtin.command: export ZABBIX_CHART_VERSION='7.0.11'
+
+    - name: Export default values
+      ansible.builtin.command: helm show values zabbix-community/zabbix --version $ZABBIX_CHART_VERSION > $HOME/zabbix_values.yaml
+
+    - name: Install Zabbix via Helm
+      ansible.builtin.command: helm upgrade --install zabbix zabbix-community/zabbix \
+        --dependency-update \
+        -- namespace {{ zabbix_namespace}} \
+        --create-namespace \
+        --version $ZABBIX_CHART_VERSION \
+        -f $HOME/zabbix_values.yaml -n monitoring --debug
+
+#    - name: Install Zabbix via Helm
+#      command: >
+#        helm install zabbix-community zabbix/zabbix
+#        --namespace {{ zabbix_namespace }}
+#        --create-namespace
+#        --set zabbixServer.image.tag=alpine-6.0-latest
+#        --set zabbixWeb.image.tag=alpine-6.0-latest
+#        --set zabbixWebService.image.tag=alpine-6.0-latest

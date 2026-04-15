@@ -1,0 +1,27 @@
+---
+
+- name: Populate Controller with VMs SSH key
+  ansible.builtin.known_hosts:
+    name: "{{index}}"
+    key: "{{ lookup('pipe', 'ssh-keyscan -H {{index}}') }}"
+
+- name:
+  delegate_to: "{{index}}"
+  become: true
+  block:
+
+    - name: Transfer project to VMs
+      ansible.builtin.copy:
+#        src: /home/user1/ansible/projects/52529432-a976-4943-8f62-e5c2b8b4f49e
+        src: /home/user1/ansible/projects/{{project_name}}
+        dest: /opt/gns3/projects/
+        owner: "{{ usr_ans_vm }}"
+        group: "{{ usr_ans_vm }}"
+        mode: '0755'
+
+    - name: Reboot the machine
+      become: true
+      ansible.builtin.reboot:
+        reboot_timeout: 10
+      ignore_unreachable: true
+      ignore_errors: true

@@ -1,0 +1,46 @@
+---
+- name: tasks
+#  delegate_to: 192.168.200.176
+  block:
+
+#    - name: Transfer project
+#      become: true
+#      ansible.builtin.copy:
+#        src: /opt/gns3/projects/52529432-a976-4943-8f62-e5c2b8b4f49e
+#        dest: /home/user1/ansible/projects/
+#        remote_src: true
+#      delegate_to: 192.168.200.176
+
+#    - name: Transfer image IOU
+#      become: true
+#      ansible.builtin.copy:
+#        src: /opt/gns3/images/IOU/i86bi_LinuxL3-AdvEnterpriseK9-M2_157_3_May_2018.bin
+#        dest: /home/user1/ansible/projects/
+#        remote_src: true
+#      delegate_to: 192.168.200.176
+
+    - name: Transfer project
+      become: true
+##      ansible.builtin.copy:
+      ansible.posix.synchronize:
+        mode: pull
+        src: /opt/gns3/projects/52529432-a976-4943-8f62-e5c2b8b4f49e
+        dest: /home/user1/ansible/projects/
+#        recursive: true
+      delegate_to: 192.168.200.176
+#        remote_src: true
+#        owner: "lcl_usr"
+#        group: "lcl_usr"
+#        mode: '0644'
+
+#    - name: Transfer image IOU
+#      ansible.posix.synchronize:
+#        mode: pull
+#        src: /opt/gns3/images/IOU/i86bi_LinuxL3-AdvEnterpriseK9-M2_157_3_May_2018.bin
+#        dest: /home/user1/ansible/images/IOU/
+#        recursive: true
+      
+#        remote_src: true
+#        owner: "lcl_usr"
+#        group: "lcl_usr"
+#        mode: '0644'

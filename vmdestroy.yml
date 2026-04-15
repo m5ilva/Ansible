@@ -1,0 +1,14 @@
+---
+- name: Stop VM in Proxmox
+  hosts: Hproxmox
+
+  vars_files:
+    - roles/group_vars/vars.yml
+
+  tasks:
+    - name: Stop VMs
+      ansible.builtin.include_tasks: roles/tasks/destroyvms.yml
+#      loop: "{{ range(0, 5) | list }}"
+      loop: "{{ groups[hsgroup]  }}"
+#      loop_control:
+#        loop_var: index

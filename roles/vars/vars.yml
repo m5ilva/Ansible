@@ -1,0 +1,14 @@
+
+counter: 102
+lista:
+  - A0100
+  - A1056
+  - A6007
+  - A4085
+  - A5563
+node_name: pve1
+clone_type: full = false/true
+clone_name: GNS3-PBL-2425
+number_cores: 4
+number_sockets: 1
+mem: 12288

@@ -1,0 +1,34 @@
+---
+#- name: Task 1
+#  delegate_to: 192.168.200.176
+#  become: true
+#  block:
+
+#    - name: Alter password in config file
+#      ansible.builtin.lineinfile:
+#        path: /home/user1/ansible/gns3_server.conf
+#        search_string: 'password ='
+#        insertafter: 'user = gns3'
+#        line: 'password = {{index}}'
+#        create: yes
+
+- name: Set user password for Web UI
+  delegate_to: 192.168.200.{{octIP}}
+  block:
+    - name: Alter Web UI authentication in config file 
+      ansible.builtin.lineinfile:
+        path: /home/gns3/.config/GNS3/2.2/gns3_server.conf
+        search_string: 'auth ='
+        insertbefore: 'user = gns3'
+        line: 'auth = True'
+
+    - name: Alter Web UI password in config file
+      ansible.builtin.lineinfile:
+        path: /home/gns3/.config/GNS3/2.2/gns3_server.conf
+        search_string: 'password ='
+        insertafter: 'user = gns3'
+        line: 'password = {{index}}'
+
+    - name: Increase variable
+      ansible.builtin.set_fact:
+        octIP: "{{ octIP | int + 1}}"

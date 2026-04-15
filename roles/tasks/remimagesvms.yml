@@ -1,0 +1,15 @@
+---
+- name:
+  delegate_to: "{{index}}"
+  become: true
+  block:
+
+    - name: Remove image from VM
+      ansible.builtin.shell: sudo rm /opt/gns3/images/IOU/{{iou_name}}
+
+    - name: Reboot the machine
+      become: true
+      ansible.builtin.reboot:
+        reboot_timeout: 10
+      ignore_unreachable: true
+      ignore_errors: true

@@ -1,0 +1,74 @@
+
+names_list:
+  - A0100
+  - A5628
+  - A6352
+  - A4936
+  - A5567
+
+list:
+  - A0003
+  - A0004
+
+names_test:
+  - A001
+  - A002
+
+groups_list:
+  - grupo1
+  - grupo2
+  - grupo3
+  - grupo4
+  - grupo5
+
+#lista_ips:
+#  - 192.168.200.30
+#  - 192.168.200.31
+#  - 192.168.200.32
+#  - 192.168.200.33
+#  - 192.168.200.34
+
+vmid: 101
+clone_name: GNS3-PBL-2425-template
+#hsgroup: 'VMADD'
+#hsgroup: 'GNS3VMs'
+#hsgroup: 'VMOT'
+hsgroup: 'VMAN'
+octIP: "40"
+suffix1: GNS3-CDR3-24-25
+suffix2: GNS3-PBL-24-25
+
+
+node_name: pve1
+clone_type: false
+number_cores: 4
+number_sockets: 1
+mem: 12288
+project_name: 9480f98b-b644-4344-a647-10a219be7c49
+#project_name: 52529432-a976-4943-8f62-e5c2b8b4f49e
+
+# The range number used in start and stop vms playbooks
+range_num: 2
+
+###### Add the necessary number of variables: if there are 4 different IOUS idss there should be 4 variables 
+#iou_id1: 108c397a-2508-4d17-8e85-0c315c993e4b
+#iou_id2: 523b32cd-469d-44cb-a79d-232d8e6b8d64
+#iou_id3: 922e223b-18bb-4cba-ae9f-ab7e579fe267
+#iou_id1: 6c45c8f7-8c71-4b4b-864e-759816f4eb57
+#iou_id2: 93585171-bd29-4011-a0fc-55c1a99b63e0
+#iou_name1: i86bi_LinuxL2-AdvEnterpriseK9-M_152_May_2018.bin
+iou_name: i86bi_LinuxL3-AdvEnterpriseK9-M2_157_3_May_2018.bin
+#port: 8006
+
+usr_api: "{{ _vault_usr_api }}"
+passwd_api: "{{ _vault_passwd_api }}"
+hst_api: "{{ _vault_hst_api }}"
+pt_api: "{{ _vault_pt_api }}"
+usr_perm: "{{ _vault_usr_perm }}"
+usr_group: "{{ _vault_usr_group }}"
+usr_ans_vm: "{{ _vault_usr_ans_vm }}"
+pss_ans_vm: "{{ _vault_pss_ans_vm }}"
+lcl_usr: "{{ _vault_lcl_usr }}"
+lcl_pss: "{{ _vault_lcl_pss }}"
+lis_pass: "{{ _vault_lis_pass }}"
+tes_pass: "{{ _vault_tes_pass }}"

@@ -1,0 +1,40 @@
+---
+#- name: Mensagens teste
+#  hosts: local
+#  vars:
+#    counter: 1
+#  tasks:
+#    - name: Tarefa 1 apresentar groups
+#      ansible.builtin.debug:
+#        msg: "Index atual: {{ item[counter] }}"
+#      loop: "{{ groups['maqTest'] }}"
+
+- name: Configure static IP addresses
+  hosts: VM-DUP
+  become: true
+
+  tasks:
+    - name: Generate Netplan configuration file
+      ansible.builtin.template:
+        src: netplan_static.j2
+        dest: /etc/netplan/90_gns3vm_static_netcfg.yaml
+#        owner: root
+#        group: root
+#        mode: '0644'
+#      notify: Start VM
+
+    - name: Reboot the machine
+      become: true
+      ansible.builtin.command: init 6
+      ignore_errors: true
+
+#    - name: Reboot the machine
+#      ansible.builtin.command: init 6
+#      ignore_erros: yes
+
+#    - name: Apply Netplan changes
+#      command: netplan
+
+#  handlers:
+#    - name: Start VM
+#      command: systemctl restart networking

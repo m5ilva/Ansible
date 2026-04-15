@@ -1,0 +1,127 @@
+---
+- name: Alter VM m Proxmox Template
+  hosts: local
+#  become: true
+  vars_files:
+    - roles/group_vars/vars.yml
+#    - roles/group_vars/vault.yml
+
+#  vars:
+#    counter: 102
+#    lista:
+#      - A0100
+#      - A1005
+#      - A6003
+#      - A4074
+#      - A5562
+
+#    nomes:
+#      - "vm1-Ansible"
+#      - "vm2-Ansible"
+
+  tasks:
+    - name: Print hosts in host file
+      ansible.builtin.debug:
+        var: groups.keys()
+
+
+#    - name: teste nomes
+#      ansible.builtin.include_tasks: roles/tasks/msgsteste.yml
+#      loop: "{{vars['lista']}}"
+#      loop: "{{ range(0, 4) | list }}"
+#      loop: "{{ groups[hostgroup] }}"
+
+
+#    - name: Include vars
+#      ansible.builtin.include_vars: roles/vars/vars.yml
+#        dir: /vars
+#        file: vars.yml
+
+
+#    - name: Rename VMs
+#      include_tasks: roles/msgsteste.yml
+##      loop: "{{vars['lista']}}"
+#      loop: "{{ groups['local'] }}"
+#      loop_control:
+#        loop_var: index
+
+#    - name: Destroy VMs
+#      include_tasks: roles/tasks/destroyvms.yml
+#      loop: "{{ range(0, 3) | list }}"
+
+     #- name: Include Variables
+      #  ansible.builtin.include_vars: vars.yml
+
+#    - name: Clone proxmox template
+#      community.general.proxmox_kvm:
+#        node: pve1
+#        api_user: "root@pam"
+        #api_password: "{{ proxmox_pass }}"
+#        api_password: "pr0xmox#"
+#        api_host: "192.168.200.198"
+##        api_token_id: "root@pam!root-token"
+##        api_token_secret: "e1370fe9-c819-4d80-97ec-c93c9ad887f0"
+#        api_port: 8006
+       #storage: "local-lvm"
+#        full: false
+        #pool: "< Input Pool Name if used >"
+#        clone: "GNS3-PBL-2425"
+#        cores: 4
+#        sockets: 1
+#        memory: 12288
+#        net: "virtio,bridge=vmbr0"
+##        ipconfig:
+##          ipconfig0: "ip={{ ip_address }}/{{ cidr }},gw={{ gateway }}"
+#        serial: '{"serial0": "socket"}'
+#          serial0: socket
+#        name: "maq-teste-Ansible"
+#        name: "{{ item }}"
+#      loop: "{{ vars['nomes'] }}"
+
+#    - name: wait 30 seconds
+#      ansible.builtin.pause:
+#        seconds: 30
+
+#    - name: Start VM
+#      community.general.proxmox_kvm:
+#        node: proxmox
+#        api_user: "root@pam"
+#        #api_password: "{{ proxmox_pass }}"
+#        api_password: "pr0xmox#"
+#        #api_token_id: "root@pam!root-token"
+#        #api_token_secret: "e1370fe9-c819-4d80-97ec-c93c9ad887f0"
+#        api_host: "192.168.200.198"
+#        api_port: 8006
+#        #pool: "< Input Pool Name if used >"
+#        #name: "{{ vm_name }}"
+#       name: "maq-teste-Ansible"
+#        state: started
+
+#    - name: wait 20 seconds
+#      ansible.builtin.pause:
+#        seconds: 20
+
+
+
+#- name: Create VM from Proxmox Template
+#  hosts: local
+#  serial: 1
+#  become: true
+#  vars:
+#    teller: 1
+
+#  tasks:
+#    - name: Include names
+#      include_vars: roles/vars/vars.yml
+
+#    - name: Loop primário
+#      include_tasks: roles/tasks/msgsteste.yml
+#      loop: "{{ range(1, 5) | list}}"
+#      loop_control:
+#        loop_var: index1
+#      loop: "{{ groups['maqTest'] }}"
+#      loop_control:
+#        loop_var: index
+#      loop: "{{vars['alunos']}}"
+#      loop_control:
+#        loop_var: nomesal

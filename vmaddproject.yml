@@ -1,0 +1,14 @@
+---
+- name: Add project to GNS3 VMs
+  hosts: local
+  vars_files:
+    - roles/group_vars/vars.yml
+    - roles/group_vars/vault.yml
+
+  tasks:
+    - name: Main task
+      include_tasks: roles/tasks/addprojectvms.yml
+      loop: "{{ groups[hsgroup] }}"
+#      loop: "{{ groups['VMOT'] }}"
+      loop_control:
+        loop_var: index

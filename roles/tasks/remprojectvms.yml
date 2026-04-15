@@ -1,0 +1,23 @@
+---
+- name:
+  delegate_to: "{{index}}"
+  become: true
+  block:
+
+    - name: Remove project from VM
+      ansible.builtin.shell: sudo rm -r /opt/gns3/projects/{{project_name}}
+
+    - name: Reboot the VM
+      ansible.builtin.shell: sudo reboot
+      ignore_unreachable: true
+      ignore_errors: true
+
+#    - name: Wait for system to become reachable
+#      ansible.builtin.wait_for_connection:
+      
+#    - name: Reboot the machine
+#      become: true
+#      ansible.builtin.reboot:
+#        reboot_timeout: 10
+#      ignore_unreachable: true
+#      ignore_errors: true

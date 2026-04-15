@@ -1,0 +1,12 @@
+---
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      dhcp4: no
+      addresses: [192.168.200.41/24]
+      gateway4: 192.168.200.240
+      mtu: 1500
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]

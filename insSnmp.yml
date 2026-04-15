@@ -1,0 +1,13 @@
+- name: Install SNMP
+  hosts: maqTest
+  serial: 1
+  become: true
+  vars:
+    comm: "snmplab10"
+    ipAddress: "192.168.200.176"
+#  roles:
+#   - installSnmp.yml
+  tasks:
+    - name: Start tasks
+      include_tasks: roles/tasks/installSnmp.yml
+

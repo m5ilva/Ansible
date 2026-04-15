@@ -1,0 +1,15 @@
+---
+- name: Alter VM name in Proxmox
+  hosts: Hproxmox
+  vars_files:
+    - roles/group_vars/vars.yml
+
+  tasks:
+
+    - name: Rename VMs
+      ansible.builtin.include_tasks: roles/tasks/renamevms.yml
+#      loop: "{{vars['names_list']}}"
+#      #loop: "{{vars['list']}}"
+      loop: "{{vars['names_test']}}"
+      loop_control:
+        loop_var: index

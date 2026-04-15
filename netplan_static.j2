@@ -1,0 +1,18 @@
+auto eth0
+iface eth0 inet static
+    address {{ ansible_host }}
+    netmask 255.255.255.0
+    gateway 192.168.200.240
+    dns-nameservers 8.8.8.8 8.8.4.4
+
+#network:
+#  version: 2
+#  renderer: networkd
+#  ethernets:
+#    eth0:
+#      dhcp4: no
+#      addresses: [{{ ip_address }}/24]
+#      gateway4: {{ gateway }}
+#      mtu: 1500
+#      nameservers:
+#        addresses: [8.8.8.8]
