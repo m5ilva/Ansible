@@ -54,7 +54,7 @@
 
 [local]
 #192.168.200.176 ansible_user=lcl_usr ansible_password=lcl_pss
-192.168.200.176 ansible_user=user1 ansible_password=ad1m1n
+192.168.200.176 ansible_user=<user> ansible_password=<password>
 
 #192.168.200.176 ansible_user= lcl_usr ansible_password=lcl_pss
 
